@@ -111,6 +111,13 @@ namespace TavlaAI.Bootstrap
         /// </remarks>
         public void SetGameMode(GameMode mode)
         {
+            // Cevrimici modda skorun tek sahibi sunucudur; yerel motor sonucu skora
+            // islerse sunucudan gelen skorun uzerine bir kez daha eklenir.
+            if (_orchestrator != null)
+            {
+                _orchestrator.ExternalScoreAuthority = mode == GameMode.Online;
+            }
+
             if (_gameMode == mode)
             {
                 return;
